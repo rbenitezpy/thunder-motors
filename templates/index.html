@@ -4,182 +4,558 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THUNDER MOTORS | Repuestos Automotrices</title>
+    <meta name="theme-color" content="#15171c">
+    <meta name="description" content="THUNDER MOTORS: repuestos automotrices en Paraguay. Todo lo que tu vehículo necesita.">
+    <title>THUNDER MOTORS | Repuestos automotrices</title>
+
     <style>
+        :root {
+            --dark: #15171c;
+            --dark2: #20232b;
+            --red: #e32636;
+            --white: #ffffff;
+            --gray: #aeb3bd;
+            --light: #f3f4f6;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #111318;
-            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #222;
+            background: var(--light);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .topbar {
+            background: #0d0f13;
+            color: #d7d9de;
+            padding: 9px 6%;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
         }
 
         header {
-            background: #191d24;
-            padding: 22px 7%;
+            background: var(--dark);
+            min-height: 88px;
+            padding: 12px 6%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #e32636;
+            justify-content: space-between;
+            gap: 30px;
+            border-bottom: 3px solid var(--red);
         }
 
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: white;
+        .logo img {
+            display: block;
+            width: 205px;
+            max-height: 75px;
+            object-fit: contain;
         }
 
-        .logo span {
-            color: #e32636;
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
         }
 
         nav a {
             color: white;
-            text-decoration: none;
-            margin-left: 25px;
             font-size: 14px;
+            font-weight: bold;
+            transition: color .2s;
+        }
+
+        nav a:hover {
+            color: var(--red);
+        }
+
+        .header-contact {
+            background: var(--red);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
         }
 
         .hero {
-            min-height: 440px;
-            padding: 100px 8%;
-            background: linear-gradient(110deg, #111318, #292e37);
+            min-height: 490px;
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(12,14,18,.96) 0%, rgba(12,14,18,.83) 48%, rgba(12,14,18,.25) 100%),
+                url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85")
+                center 55% / cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            color: #ff4b59;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
         }
 
         .hero h1 {
-            font-size: 48px;
-            margin-bottom: 18px;
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.08;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 22px;
         }
 
         .hero h1 span {
-            color: #e32636;
+            color: var(--red);
         }
 
         .hero p {
-            color: #c4c8ce;
-            font-size: 19px;
+            color: #e0e2e7;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 530px;
             margin-bottom: 30px;
         }
 
-        .button {
+        .main-button {
             display: inline-block;
-            background: #e32636;
+            background: var(--red);
             color: white;
-            padding: 15px 28px;
-            text-decoration: none;
-            border-radius: 5px;
+            padding: 16px 26px;
+            border-radius: 4px;
+            font-size: 14px;
             font-weight: bold;
+            text-transform: uppercase;
+            transition: background .2s;
+        }
+
+        .main-button:hover {
+            background: #bd1727;
+        }
+
+        .benefits {
+            background: white;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 27px 7%;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        }
+
+        .benefit {
+            text-align: center;
+            padding: 8px;
+        }
+
+        .benefit strong {
+            display: block;
+            color: var(--dark);
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .benefit span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .section {
+            padding: 75px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark);
+            font-size: 32px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 15px;
         }
 
         .categories {
-            padding: 55px 7%;
-            text-align: center;
-        }
-
-        .categories h2 {
-            font-size: 30px;
-            margin-bottom: 30px;
-        }
-
-        .category-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
         }
 
         .category {
-            background: #1c212a;
-            padding: 35px 20px;
-            border: 1px solid #353b46;
-            border-radius: 8px;
+            background: white;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+            transition: transform .2s, box-shadow .2s;
         }
 
-        .category h3 {
-            color: #e32636;
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.12);
+        }
+
+        .category-image {
+            height: 170px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .category-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(15,17,22,.5), transparent);
+        }
+
+        /* Fotografías diferentes para cada categoría */
+
+       .filters {
+    background-image: url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=85");
+}
+
+.brakes {
+    background-image: url("https://images.unsplash.com/photo-1487754180451-c456f954d1a1?auto=format&fit=crop&w=800&q=85");
+}
+
+.suspension {
+    background-image: url("https://images.unsplash.com/photo-1486754735734-325b5831c3ad?auto=format&fit=crop&w=800&q=85");
+}
+
+.electric {
+    background-image: url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=85");
+}
+
+        .category-info {
+            padding: 22px;
+            border-top: 3px solid var(--red);
+        }
+
+        .category-info h3 {
+            color: var(--dark);
+            font-size: 17px;
+            margin-bottom: 9px;
+            text-transform: uppercase;
+        }
+
+        .category-info p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .search-section {
+            background: var(--dark2);
+            color: white;
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .search-section h2 {
+            font-size: 30px;
+            text-transform: uppercase;
             margin-bottom: 12px;
         }
 
-        .category p {
-            color: #c4c8ce;
+        .search-section p {
+            color: #c3c6ce;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .search-note {
+            display: inline-block;
+            border: 1px solid #555b67;
+            border-radius: 4px;
+            padding: 13px 20px;
+            color: #f2f2f2;
+            font-size: 13px;
+        }
+
+        .contact-section {
+            background: white;
+            text-align: center;
+            padding: 65px 7%;
+        }
+
+        .contact-section h2 {
+            color: var(--dark);
+            font-size: 30px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .contact-section p {
+            color: #777;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .contact-note {
+            color: var(--red);
             font-size: 14px;
+            font-weight: bold;
         }
 
         footer {
-            background: #191d24;
+            background: #0d0f13;
+            color: #aeb3bd;
             text-align: center;
-            padding: 25px;
-            color: #aeb4bd;
-            margin-top: 50px;
+            padding: 28px 15px;
+            font-size: 13px;
+            line-height: 1.8;
         }
 
-        @media (max-width: 600px) {
+        footer strong {
+            color: white;
+        }
+
+        @media (max-width: 900px) {
             header {
-                flex-direction: column;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav {
                 gap: 18px;
             }
 
-            nav a {
-                margin: 0 7px;
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                justify-content: center;
+                text-align: center;
             }
 
-            .hero h1 {
-                font-size: 35px;
+            .topbar span:last-child {
+                display: none;
+            }
+
+            header {
+                padding: 15px;
+                gap: 16px;
+            }
+
+            .logo img {
+                width: 180px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 17px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .header-contact {
+                padding: 11px 14px;
+            }
+
+            .hero {
+                min-height: 440px;
+                padding: 55px 7%;
+                background-position: 60% center;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .benefits {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 20px;
+            }
+
+            .section {
+                padding: 55px 6%;
+            }
+
+            .section-heading h2,
+            .search-section h2,
+            .contact-section h2 {
+                font-size: 25px;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .category-image {
+                height: 190px;
             }
         }
     </style>
 </head>
+
 <body>
 
+    <div class="topbar">
+        <span>THUNDER MOTORS · REPUESTOS AUTOMOTRICES</span>
+        <span>Atención en todo Paraguay</span>
+    </div>
+
     <header>
-        <div class="logo">THUNDER <span>MOTORS</span></div>
+        <a class="logo" href="/" aria-label="THUNDER MOTORS - Inicio">
+            <img src="{{ url_for('static', filename='img/logo-thunder-motors.png') }}"
+                 alt="Logotipo oficial de THUNDER MOTORS">
+        </a>
+
         <nav>
-            <a href="/">Inicio</a>
-            <a href="#categorias">Repuestos</a>
-            <a href="#contacto">Contacto</a>
+            <a href="/">INICIO</a>
+            <a href="#categorias">REPUESTOS</a>
+            <a href="#nosotros">NOSOTROS</a>
+            <a href="#contacto">CONTACTO</a>
         </nav>
+
+        <a class="header-contact" href="#contacto">CONSULTAR</a>
     </header>
 
-    <section class="hero">
-        <h1>TODO LO QUE TU VEHÍCULO <span>NECESITA</span></h1>
-        <p>Repuestos automotrices para vehículos japoneses.<br>
-        Calidad, confianza y soluciones para todo Paraguay.</p>
-        <a href="#categorias" class="button">EXPLORAR REPUESTOS</a>
-    </section>
+    <main>
+        <section class="hero" id="nosotros">
+            <div class="hero-content">
+                <div class="eyebrow">POTENCIA · CONFIANZA · RENDIMIENTO</div>
 
-    <section class="categories" id="categorias">
-        <h2>NUESTRAS CATEGORÍAS</h2>
+                <h1>
+                    TODO PARA<br>
+                    TU VEHÍCULO.<br>
+                    <span>EN UN SOLO LUGAR.</span>
+                </h1>
 
-        <div class="category-grid">
-            <div class="category">
-                <h3>FILTROS</h3>
-                <p>Filtros de aceite, aire y combustible.</p>
+                <p>
+                    Encontrá los repuestos que necesitás para mantener
+                    tu vehículo siempre en movimiento. Atención y
+                    cobertura en todo Paraguay.
+                </p>
+
+                <a href="#categorias" class="main-button">
+                    EXPLORAR REPUESTOS
+                </a>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <div class="benefit">
+                <strong>COBERTURA NACIONAL</strong>
+                <span>Llegamos a todo Paraguay.</span>
             </div>
 
-            <div class="category">
-                <h3>FRENOS</h3>
-                <p>Pastillas, discos y componentes de freno.</p>
+            <div class="benefit">
+                <strong>ATENCIÓN PERSONALIZADA</strong>
+                <span>Te ayudamos a encontrar el repuesto correcto.</span>
             </div>
 
-            <div class="category">
-                <h3>SUSPENSIÓN</h3>
-                <p>Amortiguadores y componentes de dirección.</p>
+            <div class="benefit">
+                <strong>COMPATIBILIDAD</strong>
+                <span>Buscamos la pieza adecuada para tu vehículo.</span>
+            </div>
+        </section>
+
+        <section class="section" id="categorias">
+            <div class="section-heading">
+                <div class="eyebrow">NUESTRO CATÁLOGO</div>
+                <h2>ENCONTRÁ LO QUE NECESITÁS</h2>
+                <p>Conocé nuestras principales categorías de repuestos.</p>
             </div>
 
-            <div class="category">
-                <h3>ENCENDIDO</h3>
-                <p>Bujías y componentes eléctricos.</p>
-            </div>
-        </div>
-    </section>
+            <div class="categories">
+                <article class="category">
+                    <div class="category-image filters"></div>
+                    <div class="category-info">
+                        <h3>Filtros y mantenimiento</h3>
+                        <p>Repuestos para el mantenimiento y cuidado de tu vehículo.</p>
+                    </div>
+                </article>
 
-    <footer id="contacto">
-        THUNDER MOTORS | Todo lo que tu vehículo necesita.
-        <br><br>
-        Envíos a todo Paraguay.
+                <article class="category">
+                    <div class="category-image brakes"></div>
+                    <div class="category-info">
+                        <h3>Frenos</h3>
+                        <p>Componentes esenciales para la seguridad al conducir.</p>
+                    </div>
+                </article>
+
+                <article class="category">
+                    <div class="category-image suspension"></div>
+                    <div class="category-info">
+                        <h3>Suspensión y dirección</h3>
+                        <p>Soluciones para el control, estabilidad y confort.</p>
+                    </div>
+                </article>
+
+                <article class="category">
+                    <div class="category-image electric"></div>
+                    <div class="category-info">
+                        <h3>Electricidad y encendido</h3>
+                        <p>Componentes eléctricos y de encendido automotriz.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <h2>¿BUSCÁS UN REPUESTO ESPECÍFICO?</h2>
+            <p>
+                La compatibilidad correcta es fundamental.<br>
+                Te ayudaremos a identificar el repuesto para tu vehículo.
+            </p>
+            <div class="search-note">
+                Próximamente: buscador por marca, modelo, año y motor.
+            </div>
+        </section>
+
+        <section class="contact-section" id="contacto">
+            <h2>ESTAMOS PARA AYUDARTE</h2>
+            <p>
+                ¿No encontrás el repuesto que buscás?<br>
+                Estamos preparando nuestros canales de atención.
+            </p>
+            <div class="contact-note">
+                PRÓXIMAMENTE, MÁS FORMAS DE CONTACTARNOS.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>THUNDER MOTORS</strong><br>
+        TODO LO QUE TU VEHÍCULO NECESITA<br>
+        Repuestos automotrices · Paraguay
     </footer>
 
 </body>
