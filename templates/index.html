@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THUNDER MOTORS | Repuestos Automotrices</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111318;
+            color: white;
+        }
+
+        header {
+            background: #191d24;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e32636;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: #e32636;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .hero {
+            min-height: 440px;
+            padding: 100px 8%;
+            background: linear-gradient(110deg, #111318, #292e37);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #e32636;
+        }
+
+        .hero p {
+            color: #c4c8ce;
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #e32636;
+            color: white;
+            padding: 15px 28px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .categories {
+            padding: 55px 7%;
+            text-align: center;
+        }
+
+        .categories h2 {
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .category {
+            background: #1c212a;
+            padding: 35px 20px;
+            border: 1px solid #353b46;
+            border-radius: 8px;
+        }
+
+        .category h3 {
+            color: #e32636;
+            margin-bottom: 12px;
+        }
+
+        .category p {
+            color: #c4c8ce;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #191d24;
+            text-align: center;
+            padding: 25px;
+            color: #aeb4bd;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">THUNDER <span>MOTORS</span></div>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="#categorias">Repuestos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>TODO LO QUE TU VEHÍCULO <span>NECESITA</span></h1>
+        <p>Repuestos automotrices para vehículos japoneses.<br>
+        Calidad, confianza y soluciones para todo Paraguay.</p>
+        <a href="#categorias" class="button">EXPLORAR REPUESTOS</a>
+    </section>
+
+    <section class="categories" id="categorias">
+        <h2>NUESTRAS CATEGORÍAS</h2>
+
+        <div class="category-grid">
+            <div class="category">
+                <h3>FILTROS</h3>
+                <p>Filtros de aceite, aire y combustible.</p>
+            </div>
+
+            <div class="category">
+                <h3>FRENOS</h3>
+                <p>Pastillas, discos y componentes de freno.</p>
+            </div>
+
+            <div class="category">
+                <h3>SUSPENSIÓN</h3>
+                <p>Amortiguadores y componentes de dirección.</p>
+            </div>
+
+            <div class="category">
+                <h3>ENCENDIDO</h3>
+                <p>Bujías y componentes eléctricos.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        THUNDER MOTORS | Todo lo que tu vehículo necesita.
+        <br><br>
+        Envíos a todo Paraguay.
+    </footer>
+
+</body>
+</html>
