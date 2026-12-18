@@ -176,6 +176,53 @@ def guardar_producto():
     return redirect("/admin?mensaje=Producto%20guardado%20correctamente")
 
 
+@app.route("/admin/producto/editar/<int:producto_id>", methods=["POST"])
+def editar_producto(producto_id):
+    if not session.get("administrador"):
+        return redirect("/admin")
+
+    codigo = request.form.get("codigo", "").strip() or None
+    nombre = request.form.get("nombre", "").strip()
+    marca = request.form.get("marca", "").strip()
+    categoria = request.form.get("categoria", "").strip()
+    descripcion = request.form.get("descripcion", "").strip()
+    imagen = request.form.get("imagen", "").strip()
+
+    try:
+        precio = int(request.form.get("precio", "0"))
+        stock = int(request.form.get("stock", "0"))
+    except ValueError:
+        return redirect("/admin?mensaje=Precio%20o%20stock%20inv%C3%A1lido")
+
+    if not nombre or not categoria or precio < 0 or stock < 0:
+        return redirect("/admin?mensaje=Revis%C3%A1%20los%20datos")
+
+    conexion = conectar_db()
+
+    try:
+        resultado = conexion.execute("""
+            UPDATE productos
+            SET codigo=?, nombre=?, marca=?, categoria=?,
+                descripcion=?, precio=?, stock=?, imagen=?
+            WHERE id=?
+        """, (
+            codigo, nombre, marca, categoria, descripcion,
+            precio, stock, imagen, producto_id
+        ))
+
+        if resultado.rowcount == 0:
+            conexion.close()
+            return redirect("/admin?mensaje=Producto%20no%20encontrado")
+
+        conexion.commit()
+
+    except sqlite3.IntegrityError:
+        conexion.close()
+        return redirect("/admin?mensaje=Ese%20c%C3%B3digo%20ya%20existe")
+
+    conexion.close()
+    return redirect("/admin?mensaje=Producto%20actualizado%20correctamente")
+
 # Crear la base de datos al iniciar la aplicación
 inicializar_db()
 

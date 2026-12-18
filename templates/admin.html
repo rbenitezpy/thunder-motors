@@ -20,7 +20,7 @@
         }
 
         .contenedor {
-            max-width: 1050px;
+            max-width: 1200px;
             margin: auto;
         }
 
@@ -51,7 +51,6 @@
 
         h2 {
             margin-top: 0;
-            color: #ffffff;
             font-size: 20px;
         }
 
@@ -83,16 +82,16 @@
             border: 1px solid #424b58;
             border-radius: 5px;
             color: white;
-            font-size: 15px;
+            font-size: 14px;
         }
 
         textarea {
-            min-height: 90px;
+            min-height: 75px;
             resize: vertical;
         }
 
         button {
-            padding: 13px 20px;
+            padding: 12px 18px;
             background: #e32636;
             border: none;
             border-radius: 5px;
@@ -105,24 +104,8 @@
             background: #bd1d2b;
         }
 
-        .tabla-contenedor {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 650px;
-        }
-
-        th, td {
-            padding: 13px;
-            text-align: left;
-            border-bottom: 1px solid #39414c;
-        }
-
-        th {
-            color: #e32636;
+        .secundario {
+            background: #414b59;
         }
 
         .mensaje {
@@ -132,8 +115,43 @@
             border-radius: 5px;
         }
 
-        .secundario {
-            background: #414b59;
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            vertical-align: middle;
+            border-bottom: 1px solid #39414c;
+        }
+
+        th {
+            color: #e32636;
+            white-space: nowrap;
+        }
+
+        td input, td select, td textarea {
+            min-width: 110px;
+        }
+
+        td textarea {
+            min-width: 160px;
+        }
+
+        .boton-guardar {
+            white-space: nowrap;
+        }
+
+        .ayuda {
+            color: #aeb7c3;
+            font-size: 13px;
         }
 
         @media (max-width: 600px) {
@@ -143,6 +161,10 @@
 
             .campo.completo {
                 grid-column: auto;
+            }
+
+            .panel {
+                padding: 17px;
             }
         }
     </style>
@@ -162,14 +184,18 @@
         <h2>Acceso administrativo</h2>
 
         {% if error %}
-        <p class="mensaje">{{ error }}</p>
+            <p class="mensaje">{{ error }}</p>
         {% endif %}
 
         <form action="/admin/login" method="POST">
             <div class="campo">
                 <label>Contraseña de administrador</label>
-                <input type="password" name="password"
-                       required autocomplete="current-password">
+                <input
+                    type="password"
+                    name="password"
+                    required
+                    autocomplete="current-password"
+                >
             </div>
 
             <br>
@@ -183,10 +209,14 @@
         <h2>Registrar nuevo repuesto</h2>
 
         {% if mensaje %}
-        <p class="mensaje">{{ mensaje }}</p>
+            <p class="mensaje">{{ mensaje }}</p>
         {% endif %}
 
-        <form class="formulario" action="/admin/producto/guardar" method="POST">
+        <form
+            class="formulario"
+            action="/admin/producto/guardar"
+            method="POST"
+        >
 
             <div class="campo">
                 <label>Código del producto</label>
@@ -231,8 +261,11 @@
 
             <div class="campo completo">
                 <label>Nombre del archivo de imagen (opcional)</label>
-                <input type="text" name="imagen"
-                       placeholder="Ejemplo: filtro-aceite.jpg">
+                <input
+                    type="text"
+                    name="imagen"
+                    placeholder="Ejemplo: filtro-aceite.jpg"
+                >
             </div>
 
             <div class="campo completo">
@@ -245,41 +278,170 @@
     <section class="panel">
         <h2>Productos registrados</h2>
 
+        <p class="ayuda">
+            Podés modificar los datos directamente en cada fila
+            y guardar los cambios.
+        </p>
+
         <div class="tabla-contenedor">
             <table>
+
                 <thead>
                     <tr>
                         <th>Código</th>
                         <th>Producto</th>
                         <th>Marca</th>
-                        <th>Precio</th>
+                        <th>Categoría</th>
+                        <th>Descripción</th>
+                        <th>Precio (Gs.)</th>
                         <th>Stock</th>
-                        <th>Estado</th>
+                        <th>Imagen</th>
+                        <th>Acción</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     {% for producto in productos %}
+
                     <tr>
-                        <td>{{ producto.codigo or '-' }}</td>
-                        <td>{{ producto.nombre }}</td>
-                        <td>{{ producto.marca or '-' }}</td>
-                        <td>Gs. {{ "{:,}".format(producto.precio).replace(",", ".") }}</td>
-                        <td>{{ producto.stock }}</td>
-                        <td>{{ 'Activo' if producto.activo else 'Inactivo' }}</td>
+                        <td>
+                            <form
+                                id="editar-{{ producto.id }}"
+                                action="/admin/producto/editar/{{ producto.id }}"
+                                method="POST"
+                            ></form>
+
+                            <input
+                                form="editar-{{ producto.id }}"
+                                type="text"
+                                name="codigo"
+                                value="{{ producto.codigo or '' }}"
+                            >
+                        </td>
+
+                        <td>
+                            <input
+                                form="editar-{{ producto.id }}"
+                                type="text"
+                                name="nombre"
+                                value="{{ producto.nombre }}"
+                                required
+                            >
+                        </td>
+
+                        <td>
+                            <input
+                                form="editar-{{ producto.id }}"
+                                type="text"
+                                name="marca"
+                                value="{{ producto.marca or '' }}"
+                            >
+                        </td>
+
+                        <td>
+                            <select
+                                form="editar-{{ producto.id }}"
+                                name="categoria"
+                                required
+                            >
+                                <option
+                                    value="Filtros y mantenimiento"
+                                    {% if producto.categoria == 'Filtros y mantenimiento' %}selected{% endif %}
+                                >
+                                    Filtros y mantenimiento
+                                </option>
+
+                                <option
+                                    value="Frenos"
+                                    {% if producto.categoria == 'Frenos' %}selected{% endif %}
+                                >
+                                    Frenos
+                                </option>
+
+                                <option
+                                    value="Suspensión y dirección"
+                                    {% if producto.categoria == 'Suspensión y dirección' %}selected{% endif %}
+                                >
+                                    Suspensión y dirección
+                                </option>
+
+                                <option
+                                    value="Encendido y electricidad"
+                                    {% if producto.categoria == 'Encendido y electricidad' %}selected{% endif %}
+                                >
+                                    Encendido y electricidad
+                                </option>
+                            </select>
+                        </td>
+
+                        <td>
+                            <textarea
+                                form="editar-{{ producto.id }}"
+                                name="descripcion"
+                            >{{ producto.descripcion or '' }}</textarea>
+                        </td>
+
+                        <td>
+                            <input
+                                form="editar-{{ producto.id }}"
+                                type="number"
+                                name="precio"
+                                value="{{ producto.precio }}"
+                                min="0"
+                                required
+                            >
+                        </td>
+
+                        <td>
+                            <input
+                                form="editar-{{ producto.id }}"
+                                type="number"
+                                name="stock"
+                                value="{{ producto.stock }}"
+                                min="0"
+                                required
+                            >
+                        </td>
+
+                        <td>
+                            <input
+                                form="editar-{{ producto.id }}"
+                                type="text"
+                                name="imagen"
+                                value="{{ producto.imagen or '' }}"
+                            >
+                        </td>
+
+                        <td>
+                            <button
+                                class="boton-guardar"
+                                type="submit"
+                                form="editar-{{ producto.id }}"
+                            >
+                                Guardar cambios
+                            </button>
+                        </td>
                     </tr>
+
                     {% else %}
+
                     <tr>
-                        <td colspan="6">Todavía no hay productos registrados.</td>
+                        <td colspan="9">
+                            Todavía no hay productos registrados.
+                        </td>
                     </tr>
+
                     {% endfor %}
                 </tbody>
+
             </table>
         </div>
     </section>
 
     <form action="/admin/logout" method="POST">
-        <button type="submit" class="secundario">Cerrar sesión</button>
+        <button type="submit" class="secundario">
+            Cerrar sesión
+        </button>
     </form>
 
     {% endif %}
